@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Draw a Perfect Circle</title>
+    <meta name="description" content="Draw a circle freehand and get scored from 0 to 100 percent.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="/" class="header">
+        <svg class="header-logo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8">
+            <circle cx="50" cy="50" r="40"/>
+        </svg>
+        <span class="header-title">Draw a Perfect Circle</span>
+    </a>
+
+    <div class="records-panel" id="records-panel">
+        <div class="records-header">
+            <span class="records-title">Records</span>
+            <span class="records-best" id="best-score-display">0.0%</span>
+        </div>
+        <div class="records-tabs" id="records-tabs">
+            <button class="records-tab active" data-period="day">Day</button>
+            <button class="records-tab" data-period="week">Week</button>
+            <button class="records-tab" data-period="month">Month</button>
+            <button class="records-tab" data-period="all">All</button>
+        </div>
+        <ul class="records-list" id="records-list"></ul>
+        <div class="records-note" id="records-note">Local scores</div>
+    </div>
+
+    <div id="start-screen" class="screen active">
+        <canvas id="intro-canvas"></canvas>
+        <div id="challenge-banner" class="challenge-banner" style="display:none;"></div>
+        <p class="title">Can you draw a</p>
+        <h1 class="title-main" id="start-title">PERFECT CIRCLE?</h1>
+        <button id="go-button" class="go-button">GO</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="instruction" id="game-instruction">
+            <p class="instruction-text">Draw a circle <span class="instruction-highlight">around this dot</span></p>
+        </div>
+        <div class="center-dot" id="center-dot"></div>
+        <div class="live-percentage" id="live-percentage">0.0%</div>
+        <div class="wrong-way" id="wrong-way">Wrong way!</div>
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <div class="result-content">
+            <div class="shape-mode-badge" id="shape-mode-badge"></div>
+            <div id="challenge-result" class="challenge-result" style="display:none;"></div>
+            <div class="result-percentage" id="result-percentage">0.0%</div>
+            <p class="result-message" id="result-message"></p>
+            <div class="percentile-rank" id="percentile-rank"></div>
+            <p class="session-best" id="session-best">Best: <span id="session-best-value">0.0%</span></p>
+            <div class="record-badge" id="record-badge">NEW RECORD!</div>
+            <div class="result-buttons">
+                <button id="copy-button" class="action-button primary" style="pointer-events:auto;touch-action:manipulation;cursor:pointer;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                </button>
+                <button id="share-button" class="action-button" style="pointer-events:auto;touch-action:manipulation;cursor:pointer;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                    Share
+                </button>
+                <button id="share-image-button" class="action-button" style="pointer-events:auto;touch-action:manipulation;cursor:pointer;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    Image
+                </button>
+                <button id="share-x-button" class="action-button x-share" style="pointer-events:auto;touch-action:manipulation;cursor:pointer;">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    Post
+                </button>
+            </div>
+            <button id="try-again-button" class="try-again-button">
+                Try Again <span class="hotkey-hint">Space</span>
+            </button>
+        </div>
+        <canvas id="result-canvas"></canvas>
+    </div>
+
+    <button id="sound-toggle" class="sound-toggle">
+        <svg id="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg id="sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+    </button>
+
+    <div class="leaderboard-panel" id="leaderboard-panel">
+        <div class="leaderboard-box">
+            <button class="lb-close" id="lb-close">x</button>
+            <div class="lb-title">Leaderboard</div>
+            <div class="lb-filters" id="lb-filters">
+                <button class="lb-filter active" data-filter="circle">Circle</button>
+            </div>
+            <div class="lb-filters" id="lb-time-filters">
+                <button class="lb-filter lb-time-filter" data-period="day">Day</button>
+                <button class="lb-filter lb-time-filter" data-period="week">Week</button>
+                <button class="lb-filter lb-time-filter" data-period="month">Month</button>
+                <button class="lb-filter lb-time-filter active" data-period="all">All Time</button>
+            </div>
+            <ul class="lb-list" id="lb-list"></ul>
+        </div>
+    </div>
+
+    <div class="name-modal" id="name-modal">
+        <div class="name-modal-box">
+            <div class="name-modal-title">New Record!</div>
+            <p class="name-modal-text">Enter your name for the leaderboard</p>
+            <input type="text" class="name-input" id="name-input" maxlength="20" placeholder="Your name" autocomplete="off">
+            <div style="margin-top:0.8rem;">
+                <button class="name-submit" id="name-submit">Save</button>
+                <button class="name-skip" id="name-skip">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
